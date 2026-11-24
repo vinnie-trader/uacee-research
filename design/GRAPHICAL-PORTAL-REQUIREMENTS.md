@@ -1,4 +1,4 @@
-# Graphical Research Portal — UX requirements v0.1
+# Graphical Research Portal — UX requirements v0.2
 Status: proposed for human review | SCRUM-21 | 24 November 2026
 Baseline: Genesis v0.2 (PR #1). This is a requirements specification, not implementation or UX acceptance.
 
@@ -41,3 +41,24 @@ UX-12 Private preview and approved-data publication boundary; no secret or restr
 
 ## Delivery boundaries
 SCRUM-21 establishes requirements and reviewable prototype; SCRUM-22 defines schema; SCRUM-23 implements portal and CI; subsequent stories implement live data and advanced views. Do not mark implementation or automated tests complete from this document. The existing in-chat prototype is illustrative and has not been independently browser-tested. A reproducible browser preview and user acceptance remain required.
+
+## Research Evolution & Impact Intelligence (cross-cutting)
+UX-13 Manual research intake: submit DOI, arXiv ID, URL or permitted document reference, plus relevance note; preview metadata, detect duplicates and versions, queue candidate for review. No automatic acceptance; accept multiple submissions; respect licensing and access controls.
+UX-14 Historical timeline and snapshot selector: compare Pre-Genesis (reconstructed only from available dated records; label missing/uncertain evidence), Genesis governance baseline, first reviewed research dataset baseline, subsequent snapshots and latest candidate/approved datasets. Keep software release, publication version and dataset snapshot identifiers distinct. Genesis governance merge is not a scientific dataset baseline.
+UX-15 Change explorer: added, excluded/withdrawn/retracted, revised/corrected, restored and reclassified records; show before/after fields, reason, effective date, discovery date, source version, reviewer and affected relationships. Preserve immutable historical snapshots and lineage; no silent replacement or double-counting of versions. Retractions must visibly flag dependent claims, including when viewing historical snapshots with current warnings.
+UX-16 Compare two snapshots side-by-side and as a delta heatmap/graph. Show added/removed/changed nodes and edges, counts and denominators, changes in evidence direction, maturity and contribution/differentiation classification. Use stable IDs and versioned aggregation rules. If versions/methods are not comparable, show why rather than misleading deltas. Click any changed cell/edge to inspect the paper version, finding and rationale; retain non-colour cues and accessible table equivalent.
+UX-17 Decision impact explorer: traverse changed evidence through findings, concepts, capabilities, hypotheses, experiments, architecture decisions and lessons. Flag dependent decisions as review-required, record impact rationale and severity, distinguish no detected impact from not assessed. Show before/after recommendation and actual approved decision separately. No automatic approval, reversal, or product change; reviewer records retain/revise/revoke/defer and rationale.
+UX-18 What-if sandbox: compare hypothetical additions/exclusions/revisions against a pinned snapshot without changing approved knowledge; mark simulation, show inputs, assumptions and resulting descriptive deltas; no invented evidence or scientific confidence. Exclusion is not deletion; restrict destructive removal for legal/privacy cases to authorised process and retain non-sensitive audit metadata as permitted.
+UX-19 Reproducibility: snapshot manifest pins source/entity/edge versions, schema and aggregation/analysis version, date, approval state and provenance; audit events record actor/reason and parent snapshot. Persist candidate and approved snapshots separately. Re-render a historical view deterministically; flag missing source access or incompatible methods. Export comparison report with snapshot IDs, filters and impact/review state. 
+UX-20 Change monitoring: detect publisher corrections/retractions and new versions during scheduled discovery; queue human assessment; mark affected approved evidence stale/review-required promptly. Metadata-only edits must not be presented as changed scientific conclusions. Show last check, source errors and outstanding impact reviews.
+
+### Evolution acceptance scenarios
+- Submit a new DOI or permitted reference; duplicate is linked, distinct paper is queued, no approved snapshot changes until review.
+- Compare a pinned Genesis dataset snapshot to a later snapshot: added/removed/revised items and heatmap deltas are traceable to exact versions; if historical evidence is unavailable show a gap, not reconstructed certainty.
+- Revise one paper without changing its identity: show the previous and new version; no duplicate support count; changed findings identify downstream decisions.
+- Exclude or retract a source: current eligible counts update under the same aggregation rule; prior snapshot remains reproducible and flagged where applicable; impacted decisions enter review queue, never auto-reversed.
+- Run a what-if exclusion: approved snapshot/hash remains unchanged; all output labelled hypothetical; reset restores baseline.
+- Replay a comparison with same manifests and rules: identical descriptive values; differing aggregation versions display comparability warning.
+- Record a human decision review: previous decision retained in history with evidence, date and rationale; current decision changes only through explicit approval.
+
+Delivery: SCRUM-21 captures UX scope; SCRUM-22 defines versioned entities and manifests. Implementation is split into separate feature stories for intake/history, comparison/heatmaps and decision impact. Existing discovery, convergence and architecture stories remain complementary. No scientific impact or decision change is claimed by this specification.
