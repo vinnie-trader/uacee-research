@@ -1,6 +1,6 @@
-# Graphical Research Portal — UX requirements v0.2
+# Graphical Research Portal — UX requirements v0.3 — Project THANOS
 Status: proposed for human review | SCRUM-21 | 24 November 2026
-Baseline: Genesis v0.2 (PR #1). This is a requirements specification, not implementation or UX acceptance.
+Governance baseline: Genesis v0.2 (PR #1). Research baseline: GENESIS-35, 24 November 2026. This is a requirements specification, not implementation or UX acceptance.
 
 ## Design intent
 Graphical-first scientific workspace, with original evidence one interaction away. Desktop-first responsive layout; accessible keyboard and text alternatives. Proposed default dark scientific theme, light theme switch desirable subject to review. Identity: UACEE Research & Intelligence Lab; Live Long and Prosper; subtle LTH watermark.
@@ -8,7 +8,7 @@ Graphical-first scientific workspace, with original evidence one interaction awa
 ## Information architecture
 | View | Main interaction | Jira |
 |---|---|---|
-| Overview | Research DNA graph, status counts, discovery feed and six pillar navigation | SCRUM-21,23 |
+| Overview | THANOS timeline explorer, Research DNA graph, status counts, discovery feed and six pillar navigation | SCRUM-21,23 |
 | Research Intelligence Library | Search, filter, publication detail and original source | SCRUM-24,25,26 |
 | Interactive Knowledge Graph | Select, zoom, pan, reset and trace paper → finding → concept → capability and reverse | SCRUM-27 |
 | Research Convergence Dashboard | Contribution flow, overlap matrix, contradictions and gaps | SCRUM-28,29 |
@@ -18,7 +18,7 @@ Graphical-first scientific workspace, with original evidence one interaction awa
 
 ## UX requirements
 UX-01 Persistent navigation to all six pillars; overview is landing page.
-UX-02 Research DNA graph is the centrepiece. Typed nodes and directed edges with explicit provenance; select either end and highlight connected path. Provide detail panel with source locator, relationship rationale, review status and original publication link. Reverse exploration exposes same relationship.
+UX-02 Research DNA graph is integrated with the THANOS timeline centrepiece. Typed nodes and directed edges with explicit provenance; select either end and highlight connected path. Provide detail panel with source locator, relationship rationale, review status and original publication link. Reverse exploration exposes same relationship.
 UX-03 Core (blue) and Addendum (teal) are contribution roles; candidate USP (purple accent) is independent differentiation. Allow combined filters and overlap without double-counting; distinguish unclassified, rejected and deferred. Never use colour alone.
 UX-04 Evidence maturity EM-0–5, evidence direction, governance disposition and differentiation displayed separately. Distinguish proposed and approved views; no candidate marked validated merely by UI selection.
 UX-05 Contribution flow/Sankey or equivalent and heatmap support paper-to-capability drilldown, common/unique findings, contradictions and unknowns. Counts explicitly labelled as mapped records, not strength of evidence.
@@ -64,4 +64,30 @@ UX-20 Change monitoring: detect publisher corrections/retractions and new versio
 Delivery: SCRUM-21 captures UX scope; SCRUM-22 defines versioned entities and manifests. Implementation is split into separate feature stories for intake/history, comparison/heatmaps and decision impact. Existing discovery, convergence and architecture stories remain complementary. No scientific impact or decision change is claimed by this specification.
 
 ## Baseline naming decision (human direction)
-Genesis means the original set of 35 papers, our working research foundation. Proposed dataset ID: GENESIS-35. Pre-Genesis refers to earlier documented knowledge/corpus states; post-Genesis refers to subsequent additions, exclusions, revisions and review changes. Preserve the initial membership even when a paper is later excluded; compare subsequent snapshots against it. The baseline is not a claim that the 35 papers are verified or scientifically accepted. Manifest creation and verification remain implementation work.
+Genesis means the original set of 35 papers, our working research foundation. Agreed dataset ID: GENESIS-35, as of 24 November 2026. Pre-Genesis refers to earlier documented knowledge/corpus states; post-Genesis refers to subsequent additions, exclusions, revisions and review changes. Preserve the initial membership even when a paper is later excluded; compare subsequent snapshots against it. The baseline is not a claim that the 35 papers are verified or scientifically accepted. Manifest creation and verification remain implementation work.
+
+## Project THANOS — timeline-first visual experience
+Internal UI/UX codename agreed by human owner. Public identity remains UACEE Research & Intelligence Lab; use original artwork, not Marvel characters, logos or film assets. CHRONOS (proposed temporal engine), NEXUS (change event), REALITY (versioned architectural state), DIVERGENCE (alternative branch), CONVERGENCE (research synthesis) are working terms, not approved scientific constructs.
+
+UX-21 Timeline-first homepage: display 35 individually identifiable research threads converging into GENESIS-35 (24 November 2026), followed by dated research events and current research/decision state. Candidate baseline visibly labelled; do not imply all 35 have approved findings. Use source records, not decorative invented mappings. Make six pillars accessible from timeline and navigation.
+
+UX-22 Scientific gemstone nodes: original geometric symbols for research principles/capabilities derived from reviewed or explicitly proposed mappings. Initial examples validity, correctness, statistics, reproducibility, risk and governance are illustrative, not a fixed six-principle scientific taxonomy. Select a node to reveal supporting and contradicting publications, contribution role, maturity, differentiation and review status. No colour-only meaning.
+
+UX-23 Timeline branching: select a NEXUS event or create an isolated what-if branch from a pinned snapshot. Show additions, exclusions, revisions, corrections and retractions with before/after graphs, delta heatmaps and downstream decision impacts. Distinguish recorded history, candidate proposals, approved states and hypothetical scenarios using explicit labels and line styles. Support multiple branches; preserve parent snapshot and event ordering. No automatic promotion or destructive pruning.
+
+UX-24 Reality comparison and restoration: inspect two versioned architectural states and their source evidence, distinguish proposed recommendations from approved decisions. Restore sandbox to starting snapshot without modifying repository or approved state. A real restoration is a new auditable event requiring review; never suppress current retraction warnings or erase intervening knowledge. Show unknown/unassessed impact rather than invented confidence.
+
+UX-25 Visual interaction and accessibility: proposed dark scientific theme with luminous gold baseline, restrained branch accents, original gem geometry, optional light theme; keyboard traversal, accessible timeline list/table, reduced-motion mode, zoom/pan/reset and responsive layout. Animation communicates actual transitions only and must not imply ingestion or inference that has not occurred. Static fixtures clearly marked.
+
+UX-26 Timeline evidence inspector: selecting any paper/thread, event, branch, gemstone or architecture node reveals versioned lineage, source links, affected findings/edges, delta calculation inputs and review action; links to relevant pillar. Candidate branches never become current approved reality without explicit human decision. Preserve history and show approval/rejection rationale.
+
+### THANOS acceptance scenarios
+- Given the GENESIS-35 manifest, render exactly its 35 distinct original work IDs; selecting a thread shows identity, version and review state; missing mappings are labelled unknown.
+- Given a hypothetical exclusion, branch from selected snapshot; show changed eligible counts, affected evidence and decisions where known; baseline hash stays unchanged.
+- Given a corrected or retracted publication, flag dependent findings/decisions, preserve history, and display current warning even in historical view.
+- Given two alternatives, compare delta heatmaps and architecture with pinned aggregation rules; incompatible or missing evidence is explicitly flagged.
+- Given a sandbox reset, return to parent state without creating an approved research decision; real restoration records a new event and human review.
+- Given reduced motion or keyboard-only navigation, all timeline evidence and branch actions are accessible without animation or colour dependence.
+- Given a static prototype, no claim of live ingestion or validated scientific impact is shown. Human UX review and reproducible browser evidence remain required.
+
+Delivery mapping: SCRUM-21 UX and prototype review; SCRUM-22 temporal schema/lineage; SCRUM-23 portal shell; SCRUM-27–29 graph and heatmaps; SCRUM-37–39 snapshots, branching comparisons and decision impact. No new engine implementation, public branding approval or scientific validation implied.
