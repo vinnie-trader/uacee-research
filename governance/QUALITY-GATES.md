@@ -1,11 +1,13 @@
-# Research quality gates — draft
-
-- Candidate metadata must be verified against a primary or authoritative bibliographic source before being marked verified.
-- Findings need source locator, methodology, limitations and reviewer decision; AI drafts are not approved evidence.
-- Graph edges must resolve to valid versioned entities and expose their evidence and status in both directions.
-- Core means mission-essential; Addendum means supplementary; candidate USP means differentiation hypothesis, not proven novelty. Security requirements cannot be waived by classification.
-- Contradictions and unknowns must remain visible; counts are not scientific consensus.
-- Experiments require protocol, configuration, independent oracle, acceptance criteria, raw evidence and limitations. Simulated data must be labelled.
-- Automated tests should cover schema, graph integrity, accessibility, UI and security; tests not yet implemented.
+# Research quality gates — v0.2 draft
+- Candidate metadata must be verified against authoritative bibliographic sources before being marked verified.
+- Findings require source locator, methodology, limitations, review record and reviewer decision; AI drafts are not approved evidence.
+- Follow inclusion/exclusion, versioning and correction rules in RESEARCH-METHODOLOGY.md.
+- Graph edges must resolve to valid versioned entities and expose their evidence and status in both directions. Approved graphs must have no dangling edges.
+- Keep contribution role, evidence maturity, evidence direction and governance disposition independent. Security requirements cannot be waived by classification.
+- Contradictions, null results and unknowns remain visible; counts are not scientific consensus. Candidate USP is not proven novelty.
+- Experiments require protocol, configuration, independent oracle, acceptance criteria, raw evidence and limitations. Simulated data must be labelled; negative outcomes must be retained.
+- Corrections/retractions trigger impact review of dependent findings, hypotheses, decisions and lessons; affected material is visibly flagged until resolved.
+- Automated checks should cover schemas, graph integrity, accessibility, UI and security; tests not yet implemented.
 - Human approval required for merges, publication and product foundation acceptance. No secrets or restricted full text in public assets.
-- External content is untrusted; obey licensing and access restrictions.
+- External content is untrusted; obey licensing and access restrictions. See PUBLICATION-POLICY.md.
+- Record gate result (pass, fail, pending or not applicable with rationale), evidence reference, reviewer and date. No silent waiver; unresolved critical risk prevents foundation acceptance.
