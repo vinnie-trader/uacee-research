@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RP-016 · Partial test oracles</title>
+<style>
+body{max-width:52rem;margin:auto;padding:clamp(1rem,4vw,3rem);font:17px/1.55 -apple-system,BlinkMacSystemFont,sans-serif;color:#172f30;background:#f8f9f5}
+main{border-top:4px solid #166e66}h1{font:500 clamp(2rem,5vw,3rem)/1.1 Georgia,serif;margin:.5em 0}
+h2{font-size:1.15rem;margin:1.5em 0 .3em}p{margin:.45em 0}a{color:#115f58}a:focus-visible{outline:3px solid #a85100}
+footer{border-top:1px solid #b9c8c0;margin-top:2rem;padding-top:1rem}.meta{font-size:.9rem;color:#3b5551}
+</style><main><p class="meta">EPISTEME private review · RF-016-001 · Revision 1</p>
+<h1>What an arithmetic consistency check can tell us</h1>
+<p><strong>Candidate · pending human review</strong></p>
+<h2>What the paper supports</h2><p>Barr and colleagues describe comparing related executions of the same program to check a property that should hold across them. The check covers the chosen property. Passing it still allows errors that preserve the relationship.</p>
+<p>Method described in a survey. This passage supplies no performance estimate for Qwen.</p>
+<p><cite>The Oracle Problem in Software Testing: A Survey</cite>, Barr et al., 2015. Section 5.2 Metamorphic Relations, paragraph 2, printed page 515.
+<a href="https://coinse.github.io/publications/pdfs/Barr2015qd.pdf#page=9">Read PDF page 9</a>.</p>
+<h2>Proposed use in UACEE</h2><p>Record a relationship check and an exact-answer check as separate outcomes in arithmetic evaluations.</p>
+<p><strong>Constructed example.</strong> Suppose both 17 + 26 and 26 + 17 return 42. The responses agree after the operands are swapped. Both fail the independently calculated answer of 43.</p>
+<h2>Handoff check</h2>
+<p>EPISTEME v1.2 validated the partial-oracle methodology record and preserved the authors’ attribution. It rejected a numeric stand-in. Source redistribution permission is unknown, so the inventory exported zero observations. CHRONOS admission has not been requested.</p>
+<h2>For the reviewer</h2><p>Compare the paraphrase with the cited paragraph. Decide whether it supports using swapped operands as a consistency check and whether the worked example makes the limit clear. Record any decision against revision 1.</p>
+<footer><a href="RF-016-001.json">Candidate JSON</a> · <a href="RF-016-001.check.json">Verification receipt</a> · <a href="../genesis-35.html">Paper register</a></footer></main></html>

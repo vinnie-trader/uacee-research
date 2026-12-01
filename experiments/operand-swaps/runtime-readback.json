@@ -1,0 +1,177 @@
+{
+  "runId": "e6d0bce2-b830-4ed1-82df-bf40e3c2a264",
+  "planSha256": "1dfb427b38aad0f36027e07b09652d4ce332f58f72a2527349ff94913c740193",
+  "files": {
+    "GGUF:llama-b12833-bin-macos-arm64.tar.gz": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "GGUF:Qwen3.5-4B-Q4_K_M.gguf": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "GGUF:mmproj-Qwen3.5-4B-Q8_0.gguf": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "GGUF:llama-server": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "MLX:backend-manifest.json": {
+      "status": "matched",
+      "observedSha256": "a8fc40c3793f6027bf1837ef4341edc006fc86bbf8dddb119ca8a8d46b6bc035"
+    },
+    "MLX:llm_engine_mlx_amphibian.node": {
+      "status": "matched",
+      "observedSha256": "d4354e7a8dbbe449e9179a72410dd0c0b2faf8334f352dfbb10906181d1e3d6e"
+    },
+    "MLX:libllm_engine.dylib": {
+      "status": "matched",
+      "observedSha256": "2e15972c90d446321aaa68b91bae019b0e807369d73df9d613d1d12bde85270b"
+    },
+    "MLX:chat_template.jinja": {
+      "status": "matched",
+      "observedSha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    },
+    "MLX:config.json": {
+      "status": "matched",
+      "observedSha256": "f3efc81b2ea8d96a45301037d3ccccbcccdef44a961845c87f286aaddbc6eaaa"
+    },
+    "MLX:model.safetensors": {
+      "status": "matched",
+      "observedSha256": "52dc943eaf6093a2313271a7a0abc36d127b2a16609a0a7c54ee1b4e4ed06cb8"
+    },
+    "MLX:model.safetensors.index.json": {
+      "status": "matched",
+      "observedSha256": "52e534c41f7b97708329c85f762e5882bf48bd5955a422c6ae74eba321e6048a"
+    },
+    "MLX:preprocessor_config.json": {
+      "status": "matched",
+      "observedSha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+    },
+    "MLX:processor_config.json": {
+      "status": "matched",
+      "observedSha256": "45fc17c8dd2474af6b493b52483c26c0584b0082d368c480f9fa611e73070040"
+    },
+    "MLX:tokenizer.json": {
+      "status": "matched",
+      "observedSha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+    },
+    "MLX:tokenizer_config.json": {
+      "status": "matched",
+      "observedSha256": "fa71760892f5c601d345e626ebd602055825a50beed7ee160709c95fffa475f0"
+    },
+    "MLX:video_preprocessor_config.json": {
+      "status": "matched",
+      "observedSha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+    },
+    "MLX:vocab.json": {
+      "status": "matched",
+      "observedSha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "runtime-GGUF:libggml-base.1.1.1.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "runtime-GGUF:libggml-blas.1.1.1.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "runtime-GGUF:libggml-cpu.1.1.1.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "runtime-GGUF:libggml-metal.1.1.1.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "runtime-GGUF:libggml-rpc.1.1.1.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "runtime-GGUF:libggml.1.1.1.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "runtime-GGUF:libllama-batched-bench-impl.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "runtime-GGUF:libllama-bench-impl.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "runtime-GGUF:libllama-cli-impl.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "runtime-GGUF:libllama-common.1.1.0.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "runtime-GGUF:libllama-completion-impl.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "runtime-GGUF:libllama-fit-params-impl.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "runtime-GGUF:libllama-perplexity-impl.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "runtime-GGUF:libllama-quantize-impl.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "runtime-GGUF:libllama-server-impl.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "runtime-GGUF:libllama.1.1.0.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "runtime-GGUF:libmtmd.1.1.0.dylib": {
+      "status": "missing",
+      "observedSha256": null
+    },
+    "lms": {
+      "status": "mismatch",
+      "observedSha256": "c20074681777b5d0992252683e15e0965615c78c3578c5f7630aa6fdc9387b81"
+    },
+    "lmstudio": {
+      "status": "matched",
+      "observedSha256": "3fdfe3f61e4de49ba11333ebdcd92924cb380476cba2c830b651f9696bce30a1"
+    },
+    "infoPlist": {
+      "status": "matched",
+      "observedSha256": "6b9465042bdcf72aed672d685fc715ef99faa63183e9692ed674fb8fdeb3a4e6"
+    },
+    "sdk": {
+      "status": "matched",
+      "observedSha256": "d44c6732b8d7abe4061cf42887dd95c537e2b85ad8000b83d25e7ed706a37b66"
+    },
+    "memoryProbe": {
+      "status": "matched",
+      "observedSha256": "5f9a2d9c979b32e622dde7d913f36e2f3b0e5bef8242a045aef50261d8f47b04"
+    },
+    "node": {
+      "status": "matched",
+      "observedSha256": "ff9365ccf73e95b7ac69867418124973addde63043650c0db96bd6a722c53cd8"
+    },
+    "lockfile": {
+      "status": "matched",
+      "observedSha256": "b6c76031ef75a4036134014ac494a0a7c997a36200c29849b2a432fb26087b0e"
+    }
+  },
+  "alternateLocalCopies": {
+    "lms": {
+      "path": "/Applications/Bionic.app/Contents/Resources/app/.webpack-bionic/lms",
+      "observedSha256": "adabe178a813157498ad96debbe4b0c5c7088a84f8efd6819f5ead8833661a11",
+      "matchesPin": true
+    }
+  }
+}

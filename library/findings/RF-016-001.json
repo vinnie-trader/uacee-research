@@ -1,0 +1,42 @@
+{
+  "id": "RF-016-001",
+  "revision": 1,
+  "source": {
+    "workId": "RP-016",
+    "title": "The Oracle Problem in Software Testing: A Survey",
+    "authors": ["Earl T. Barr", "Mark Harman", "Phil McMinn", "Muzammil Shahbaz", "Shin Yoo"],
+    "venue": "IEEE Transactions on Software Engineering",
+    "year": 2015,
+    "doi": "10.1109/TSE.2014.2372785",
+    "registerUrl": "https://discovery.ucl.ac.uk/id/eprint/1471263/",
+    "consultedPdf": "https://coinse.github.io/publications/pdfs/Barr2015qd.pdf",
+    "pdfSha256": "0572def3bfd4baaadb2041a098f12a0bac261427962e46cef084efff60fd3a36",
+    "pdfPage": 9,
+    "printedPage": 515,
+    "section": "5.2 Metamorphic Relations",
+    "paragraph": 2,
+    "anchor": "generate partial test oracles for follow-up test cases"
+  },
+  "finding": {
+    "type": "methodology",
+    "statement": "Barr and colleagues describe comparing related executions of the same program to check a property that should hold across them.",
+    "checkingScope": "partial",
+    "limitations": "The check covers the chosen property. Passing it still allows errors that preserve the relationship.",
+    "evidenceType": "Method described in a survey. This passage supplies no performance estimate for Qwen."
+  },
+  "application": {
+    "status": "proposed",
+    "use": "Record a relationship check and an exact-answer check as separate outcomes in arithmetic evaluations.",
+    "illustration": "Suppose both 17 + 26 and 26 + 17 return 42. The responses agree after the operands are swapped. Both fail the independently calculated answer of 43.",
+    "origin": "UACEE constructed example"
+  },
+  "review": {
+    "preparedBy": "Codex",
+    "observedOn": "2026-11-30",
+    "decision": "pending human review",
+    "reviewer": null,
+    "replication": "unverified",
+    "redistributionPermission": "unknown",
+    "chronosAdmission": "not submitted"
+  }
+}
