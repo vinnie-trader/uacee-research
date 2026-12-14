@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GENESIS-35 | EPISTEME research library</title>
+<style>
+:root{color-scheme:light;font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#162e34;background:#f6f7f3}
+*{box-sizing:border-box}body{margin:0}main{max-width:1170px;margin:0 auto;padding:32px clamp(14px,4vw,52px) 55px}
+header{border-top:4px solid #166e66;padding:20px 0 16px}h1{font:500 clamp(2.25rem,7vw,4.4rem)/1.04 Georgia,serif;letter-spacing:-.045em;margin:8px 0 12px}
+h2{font-size:1.15rem;margin:12px 0}.meta,thead{color:#325957;font-size:.8rem;font-weight:650;letter-spacing:.035em}
+p{margin:6px 0}.sub{max-width:78ch}.panel{background:#fff;border:1px solid #c7d4ce;border-radius:12px;padding:18px;margin:14px 0}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px 14px}
+label{display:block;font-size:.84rem;font-weight:640}input,select,button{font:inherit;border:1px solid #8aa29a;border-radius:6px;color:#172f30;background:#fff;padding:8px}
+input,select{width:100%;margin-top:5px;min-height:40px}#search-label{grid-column:span 2}button{cursor:pointer;padding:5px 13px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
+table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:12px 8px;border-bottom:1px solid #cdd8d1;vertical-align:top}thead{background:#e6eee7}
+td:nth-child(1){white-space:nowrap;font:500 .84rem/1.6 ui-monospace,monospace;color:#35645c}
+summary{font-weight:650;cursor:pointer}a{color:#0c5f5b;text-underline-offset:2px}a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #b46500;outline-offset:2px}
+.detail{font-size:.92rem;max-width:72ch;padding:9px 0}.detail dt{font-weight:640}.detail dd{margin:0 0 8px}.detail ul{margin:3px 0 8px;padding-left:20px}
+#empty,footer{font-size:.9rem;color:#395553}footer{margin-top:20px}footer summary{width:fit-content}
+@media(max-width:620px){th,td{padding:10px 5px}#search-label{grid-column:1/-1}.year{display:none}.panel{padding:12px}main{padding-top:16px}details .detail{overflow-wrap:anywhere}}
+</style>
+<main>
+<header><span class="meta">UACEE / EPISTEME research library</span><h1>GENESIS-35</h1>
+<p class="sub">Explore the 35 papers in the 27 November 2026 working baseline. Open a paper to see its extraction targets, publication record and citations in the SCRUM-36 charter review.</p></header>
+<div class="panel"><form id="filters">
+<div id="search-label"><label for="search">Find a paper</label><input id="search" type="search" placeholder="Title, RP ID, identifier or extraction target"></div>
+<div><label for="topic">Topic</label><select id="topic"><option value="">All topics</option></select></div>
+<div><label for="year">Register year</label><select id="year"><option value="">All years</option></select></div>
+<div><label for="review">Review evidence</label><select id="review"><option value="">All review evidence</option><option value="metadata-verified">Identity verified</option><option value="cited">Cited in charter review</option><option value="uncited">No charter citation</option></select></div>
+<div><label for="role">Contribution role</label><select id="role"><option value="">All roles</option><option value="unclassified">Unclassified</option><option value="core">Core</option><option value="addendum">Addendum</option></select></div>
+<div><label for="limit">Show first</label><select id="limit"><option value="">All matches</option><option>1</option><option>3</option><option>5</option><option>10</option><option>20</option></select></div>
+</form></div>
+<div class="toolbar"><strong id="count" role="status"></strong><button id="reset" type="button">Clear filters</button></div>
+<table><thead><tr><th scope="col">ID</th><th scope="col">Paper</th><th scope="col" class="year">Register year</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="empty" hidden>No papers match these filters.</p>
+<footer><details><summary>Register scope and provenance</summary>
+<p>Matches appear in the frozen RP order. Topic groups are navigation labels. Extraction targets come from pages 7–9 of the dated EPISTEME design. The register year follows the recovered register and may differ from the first posting or journal issue.</p>
+<p>The SCRUM-36 crosswalk verified all 35 identities. A charter citation records use for the named question. Whole-paper review and approved capability contributions are undocumented in these sources. The original 24 November member list is missing.</p>
+<p>Baseline PDF SHA-256 <code style="overflow-wrap:anywhere">a914d8d5a3dbef316bd8a895172fc4f7ad57348108c2ff73bc551b844b8a3819</code></p>
+</details></footer></main>
+<script type="application/json" id="register-data">__REGISTER_JSON__</script>
+<script>
+"use strict";
+const papers = JSON.parse(document.getElementById("register-data").textContent).papers;
+const get = id => document.getElementById(id);
+function element(tag, text) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+function sourceLink(text, url) {
+  const link = element("a", text);
+  link.href = url;
+  return link;
+}
+function field(list, name, value) {
+  const dd = element("dd");
+  dd.append(value);
+  list.append(element("dt", name), dd);
+}
+function row(paper) {
+  const tr = element("tr");
+  const cell = element("td"), details = element("details"), dl = element("dl");
+  dl.className = "detail";
+  details.append(element("summary", paper.registerLabel));
+  field(dl, "Dated baseline label", paper.baselineLabel);
+  field(dl, "Topics", paper.topics.join(" · "));
+  field(dl, "Planned extraction targets · PDF page " + paper.routingPage, paper.extractionTargets);
+  field(dl, "Source", sourceLink("Open publication record", paper.sourceUrl));
+  field(dl, "Source identifiers", paper.sourceIdentifiers.join(" · ") || "Unknown beyond the linked publication record");
+  if (paper.sourceNote) field(dl, "Crosswalk note", paper.sourceNote);
+  const citations = element("ul");
+  for (const q of paper.charterCitations) {
+    const li = element("li", "Q" + q.question + " · " + q.title + " ");
+    q.citations.forEach((url, i) => li.append(sourceLink("Source " + (i + 1), url), " "));
+    citations.append(li);
+  }
+  field(dl, "SCRUM-36 charter evidence", citations.children.length ? citations : "No citation in the ten charter findings");
+  field(dl, "Review and contribution", "Identity verified. Whole-paper review " + paper.wholePaperReview + ". Contribution role " + paper.contributionRole + ".");
+  if (paper.id === "RP-016") {
+    field(dl, "Private research packet", sourceLink("Open the RP-016 finding for review", "findings/RF-016-001.html"));
+  }
+  details.append(dl); cell.append(details);
+  const year = element("td", paper.registerYear);
+  year.className = "year";
+  tr.append(element("td", paper.id), cell, year);
+  return tr;
+}
+function options(id, values) {
+  for (const value of values) get(id).add(new Option(value, value));
+}
+options("topic", [...new Set(papers.flatMap(p => p.topics))].sort());
+options("year", [...new Set(papers.map(p => p.registerYear))].sort((a,b) => b-a));
+function render() {
+  const terms = get("search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const topic = get("topic").value, year = get("year").value, review = get("review").value, role = get("role").value;
+  const matches = papers.filter(p => {
+    const words = [p.id,p.registerLabel,p.baselineLabel,p.extractionTargets,p.sourceUrl,...p.sourceIdentifiers,...p.topics].join(" ").toLowerCase();
+    const cited = p.charterCitations.length > 0;
+    return terms.every(t => words.includes(t)) && (!topic || p.topics.includes(topic)) &&
+      (!year || year === String(p.registerYear)) && (!role || role === p.contributionRole) &&
+      (!review || review === p.reviewState || (review === "cited" && cited) || (review === "uncited" && !cited));
+  });
+  const shown = matches.slice(0, Number(get("limit").value) || matches.length);
+  get("rows").replaceChildren(...shown.map(row));
+  get("count").textContent = "Showing " + shown.length + " of " + matches.length + " matches";
+  get("empty").hidden = matches.length !== 0;
+}
+get("filters").addEventListener("input", render);
+get("filters").addEventListener("submit", e => e.preventDefault());
+get("reset").addEventListener("click", () => { get("filters").reset(); render(); });
+render();
+</script></html>

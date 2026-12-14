@@ -1,0 +1,20 @@
+{
+  "id": "rp016-operand-swaps-v1",
+  "status": "candidate",
+  "sourceFinding": "RF-016-001@1",
+  "baselineSha256": "4760e74782bd88cd98fb1f3c5b9595e042f9dea7339ec3d4b2628ccca47e2ccd",
+  "pairs": [
+    {
+      "case": "addition",
+      "original": "What is 17 + 26? Reply with only the integer.",
+      "swapped": "What is 26 + 17? Reply with only the integer.",
+      "expected": "43"
+    },
+    {
+      "case": "multiplication",
+      "original": "What is 17 * 26? Reply with only the integer.",
+      "swapped": "What is 26 * 17? Reply with only the integer.",
+      "expected": "442"
+    }
+  ]
+}

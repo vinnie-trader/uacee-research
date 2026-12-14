@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "findingId": "RF-016-001",
+  "revision": 1,
+  "findingSha256": "7c3b0c34454f76046868978e77a3b7a876d8753a79e55073187fa4f58598fa3b",
+  "registerSha256": "c3b924d0ed7cbb34da54b2cab7940f0994fc1f070bfcc8bb5faf9df56ba4b9cf",
+  "pdfSha256": "0572def3bfd4baaadb2041a098f12a0bac261427962e46cef084efff60fd3a36",
+  "locator": "5.2 Metamorphic Relations, paragraph 2, printed p. 515 (PDF p. 9)",
+  "anchorUtf8Sha256": "6792fa5a9d04e7012c8e34f138219bbd7ca53a1d0ebb57d214ed79136ef5866d",
+  "epistemeFilesSha256": {
+    "inventory.py": "71f5bfe7e05aaed1a92cfacc12aa61ea614d80aad00f7ed408c9c0c34858d776",
+    "paper_schema.py": "5f03e3ac8e01275dba530c0efe6236420444da75e911b3d3d7648230f19534c0"
+  },
+  "methodologySchema": "accepted partial scope and preserved attribution",
+  "numericStandIn": "rejected",
+  "inventoryProjection": {
+    "admission": "pending human review",
+    "blocked": [
+      {
+        "permission": "unknown",
+        "topic": "Independent correctness"
+      }
+    ],
+    "discrepancies": [],
+    "experiment_groups": [],
+    "observations": {},
+    "references": [],
+    "replication": "unverified",
+    "shared_observations": {},
+    "sources": [],
+    "status": "candidate",
+    "topics": {
+      "Independent correctness": []
+    }
+  },
+  "chronosAdmission": "not submitted"
+}

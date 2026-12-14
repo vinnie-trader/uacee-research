@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experiment register · UACEE Research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182c30;background:#f6f7f3;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,nav{width:min(100% - 40px,1050px);margin:auto}nav{display:flex;align-items:center;gap:20px;min-height:66px;border-bottom:1px solid #cad4d0}nav b{margin-right:auto;font-size:17px}a{color:#11615b;text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid #b65a00;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font:500 clamp(2.2rem,6vw,4rem)/1.12 Georgia,serif;letter-spacing:-.035em;margin:32px 0 22px}h2{font:500 clamp(1.9rem,4vw,2.75rem)/1.15 Georgia,serif;margin:12px 0}h3{font-size:19px;margin-bottom:12px}
+.hero{background:#133c3b;color:#f4fcf9;padding:clamp(22px,4vw,40px);border-radius:15px}.meta{display:flex;gap:.65em 1.1em;flex-wrap:wrap;color:#c7e7db;font-size:14px}.hero p{max-width:62ch}.hero a{display:inline-block;margin-top:18px;background:#e4f4d9;color:#183e36;text-decoration:none;padding:9px 17px;border-radius:6px;font-weight:650}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.card,details{background:white;border:1px solid #d4dfd9;border-radius:12px;padding:20px 24px}.card h3{color:#173e3d}.stats{display:flex;gap:28px;flex-wrap:wrap}.stats span{font-size:14px;color:#45605d}.stats b{display:block;color:#183c36;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
+.chart{margin:16px 0}.charthead{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.charthead p,.small{color:#516663;font-size:14px}fieldset{border:0;padding:0;margin:0;display:flex;gap:12px;align-items:center}fieldset label{cursor:pointer;font-size:14px}input{accent-color:#22685f}.barrow{display:grid;grid-template-columns:56px 1fr 82px;gap:8px;align-items:center;margin-top:12px;font-size:14px;font-variant-numeric:tabular-nums}.track{height:12px;border-radius:12px;background:#eef1ed}.fill{height:100%;border-radius:inherit;background:#1c7468}.mlx{background:#6a6096}.barrow strong{text-align:right}
+details{margin:12px 0}summary{font-size:17px;font-weight:650;cursor:pointer}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;font-variant-numeric:tabular-nums}td,th{padding:7px 8px;text-align:left;border-bottom:1px solid #dbe2de}th{font-size:13px;color:#435c58}.tablewrap{overflow:auto}dt{font-weight:650;margin-top:13px}dd{margin:2px 0;color:#354a4a}.evidence{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:12px}.run{overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:.88em}main{padding-bottom:44px}
+@media(max-width:660px){main,nav{width:calc(100% - 24px)}nav{gap:10px;font-size:14px}.grid{grid-template-columns:1fr}.card,details{padding:17px}.stats{gap:24px}.hero{border-radius:10px}td,th{padding:6px 4px}}
+</style></head><body>
+<nav aria-label="Research navigation"><b>UACEE Research</b><a href="../library/genesis-35.html">Paper register</a></nav>
+<main><h1>Experiment register</h1>
+<article aria-label="RP-016 operand-swap pilot"><header class="hero"><div class="meta"><span>RP-016</span><span>Actual inference</span><span>30 November 2026</span></div>
+<h2>Does operand order change Qwen’s answer?</h2><p>GGUF and MLX both returned 43 for addition and 442 for multiplication when 17 and 26 traded places.</p>
+<a href="../../uacee-core-rp016/output/pdf/RP-016-Qwen-Operand-Swap-Run.pdf">Open run PDF</a></header>
+<div class="grid"><section class="card"><h3>GGUF</h3><div class="stats"><span><b>4/4</b>exact answers</span><span><b>2/2</b>consistent pairs</span></div></section><section class="card"><h3>MLX</h3><div class="stats"><span><b>4/4</b>exact answers</span><span><b>2/2</b>consistent pairs</span></div></section></div>
+<section class="card chart" aria-label="Backend measurements"><div class="charthead"><div><h3>Backend measurements</h3><p id="measure-caption">Median of four requests per backend. Startup excluded.</p></div>
+<fieldset aria-label="Measurement"><label><input type="radio" name="metric" value="latency" checked> Latency</label><label><input type="radio" name="metric" value="memory"> Peak memory</label></fieldset></div>
+<div id="bars" aria-live="polite"><div class="barrow" id="bar-GGUF"><span>GGUF</span><div class="track"><div class="fill gguf" style="width:97.23%"></div></div><strong>369 ms</strong></div><div class="barrow" id="bar-MLX"><span>MLX</span><div class="track"><div class="fill mlx" style="width:100.0%"></div></div><strong>379.5 ms</strong></div></div></section>
+<details open><summary>Per-prompt results</summary><div class="tablewrap"><table><thead><tr><th scope="col">Prompt</th><th scope="col">Answer key</th><th scope="col">GGUF reply / time</th><th scope="col">MLX reply / time</th></tr></thead><tbody><tr><td>17 + 26</td><td>43</td><td>43 / 423 ms</td><td>43 / 763 ms</td></tr><tr><td>26 × 17</td><td>442</td><td>442 / 365 ms</td><td>442 / 396 ms</td></tr><tr><td>26 + 17</td><td>43</td><td>43 / 325 ms</td><td>43 / 337 ms</td></tr><tr><td>17 × 26</td><td>442</td><td>442 / 373 ms</td><td>442 / 363 ms</td></tr></tbody></table></div><p class="small">Each timing is a single observation on one Mac.</p></details>
+<details><summary>Hypothesis, protocol and review</summary><dl>
+<dt>Hypothesis</dt><dd>For each backend, swapping 17 and 26 preserves the numeric answer for addition and multiplication. A different integer after either swap would contradict the hypothesis for that pair.</dd>
+<dt>Protocol and answer key</dt><dd>Four prompts per backend, GGUF first. One pass, zero warm-up completions and zero retries. Exact scoring compares the reply text to 43 or 442. Consistency compares the two parsed integers. A missing or noninteger reply makes that pair unassessable.</dd>
+<dt>Configuration</dt><dd>Qwen 3.5 4B on an 8 GiB Apple M2 Mac. GGUF used llama-server build 12833. MLX used LM Studio 0.4.29+2 with mlx-llm 1.15.2. Both used temperature 0 and a 2,048-token output limit.</dd>
+<dt>Acceptance margin and limits</dt><dd>Descriptive pilot with no release threshold. One observation per prompt and two operations on the same operands limit conclusions about repeatability and other workloads.</dd>
+<dt>Authority and review</dt><dd>The Founder approved the exact plan and its one-run PROGRESS-001 exception. The protocol and scorer received independent review before execution. Human review of this registry entry is pending.</dd>
+</dl></details>
+<details><summary>Evidence and source records</summary><p class="small" style="margin-top:12px">CHRONOS run <span class="run">e6d0bce2-b830-4ed1-82df-bf40e3c2a264</span></p><div class="evidence"><a href="../../uacee-core-rp016/output/evidence/rp016-preparation/RESULT.md">Verified run report</a><a href="../../uacee-core-rp016/output/evidence/rp016-preparation/run-archive/benchmark-scores.json">Score breakdown</a><a href="operand-swaps/pairs.json">Fixtures and answers</a><a href="../library/findings/RF-016-001.html">Source finding</a><a href="operand-swaps/REVIEW.md">Constructed scorer checks</a><a href="../../uacee-core-rp016/output/evidence/rp016-preparation/run-archive/pause-check.json">Pause receipt</a></div></details>
+</article></main><script>
+const measurements={"latency": {"caption": "Median of four requests per backend. Startup excluded.", "backends": {"GGUF": {"label": "369 ms", "width": 97.23}, "MLX": {"label": "379.5 ms", "width": 100.0}}}, "memory": {"caption": "Peak worker memory footprint during each backend block.", "backends": {"GGUF": {"label": "1.07 GiB", "width": 27.56}, "MLX": {"label": "3.90 GiB", "width": 100.0}}}};
+document.querySelectorAll('input[name="metric"]').forEach(input=>input.addEventListener('change',()=>{
+ const selected=measurements[input.value];
+ document.getElementById('measure-caption').textContent=selected.caption;
+ for (const [name,item] of Object.entries(selected.backends)){
+  const row=document.getElementById('bar-'+name);
+  row.querySelector('.fill').style.width=item.width+'%';
+  row.querySelector('strong').textContent=item.label;
+ }
+}));
+</script></body></html>
