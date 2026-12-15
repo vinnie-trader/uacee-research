@@ -10,7 +10,7 @@
     "baseUrl": "http://127.0.0.1:58369",
     "model": "qwen3.5-4b-mlx",
     "temperature": 0,
-    "maxOutputTokens": 1024,
+    "maxOutputTokens": 2048,
     "seed": 42,
     "timeoutMs": 120000,
     "hardware": {
@@ -27,7 +27,7 @@
     "baseUrl": "http://127.0.0.1:11434",
     "model": "qwen2.5-coder:7b",
     "temperature": 0,
-    "maxOutputTokens": 1024,
+    "maxOutputTokens": 2048,
     "seed": 42,
     "timeoutMs": 120000,
     "hardware": {
@@ -45,7 +45,8 @@
     "minCorrectnessRate": 0.8,
     "minCompletionRate": 0.95,
     "maxRegressionCount": 2,
-    "maxCorrectnessDrop": 0.05
+    "maxCorrectnessDrop": 0.05,
+    "zeroSecurityRegressions": true
   },
   "cases": [
     {

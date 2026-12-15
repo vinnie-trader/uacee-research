@@ -40,7 +40,7 @@ def build_uacee_plan(plan_id: str, title: str, description: str, questions: list
             "baseUrl": "http://127.0.0.1:58369",
             "model": "qwen3.5-4b-mlx",
             "temperature": 0,
-            "maxOutputTokens": 1024,
+            "maxOutputTokens": 2048,
             "seed": 42,
             "timeoutMs": 120000,
             "hardware": {
@@ -57,7 +57,7 @@ def build_uacee_plan(plan_id: str, title: str, description: str, questions: list
             "baseUrl": "http://127.0.0.1:11434",
             "model": "qwen2.5-coder:7b",
             "temperature": 0,
-            "maxOutputTokens": 1024,
+            "maxOutputTokens": 2048,
             "seed": 42,
             "timeoutMs": 120000,
             "hardware": {
@@ -76,6 +76,7 @@ def build_uacee_plan(plan_id: str, title: str, description: str, questions: list
             "minCompletionRate": 0.95,
             "maxRegressionCount": 2,
             "maxCorrectnessDrop": 0.05,
+            "zeroSecurityRegressions": True,
         },
         "cases": cases,
     }
