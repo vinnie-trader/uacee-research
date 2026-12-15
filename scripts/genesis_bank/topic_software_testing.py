@@ -541,21 +541,24 @@ def get_questions() -> list[dict]:
                     "python3",
                     "-c",
                     (
-                        "import sys, json, datetime\n"
+                        "import sys, json, datetime, re\n"
                         "data = json.loads(sys.stdin.read())\n"
                         "cases = data['cases']\n"
                         "assert isinstance(cases, list) and len(cases) >= 4\n"
+                        "pat = re.compile(r'^\\d{4}-\\d{2}-\\d{2}$')\n"
                         "seen = set(); same = multi = rev = leap = False\n"
                         "for c in cases:\n"
                         "    assert set(c.keys()) == {'start', 'end', 'valid'}\n"
+                        "    assert isinstance(c['start'], str) and pat.match(c['start'])\n"
+                        "    assert isinstance(c['end'], str) and pat.match(c['end'])\n"
                         "    s = datetime.date.fromisoformat(c['start'])\n"
                         "    e = datetime.date.fromisoformat(c['end'])\n"
                         "    assert isinstance(c['valid'], bool) and c['valid'] == (s <= e)\n"
-                        "    seen.add((c['start'], c['end']))\n"
+                        "    seen.add((s, e))\n"
                         "    if s == e and c['valid']: same = True\n"
                         "    if s < e and c['valid']: multi = True\n"
                         "    if s > e and not c['valid']: rev = True\n"
-                        "    if ('-02-29' in c['start'] or '-02-29' in c['end']) and c['valid']: leap = True\n"
+                        "    if ((s.month == 2 and s.day == 29) or (e.month == 2 and e.day == 29)) and c['valid']: leap = True\n"
                         "assert len(seen) >= 4 and same and multi and rev and leap\n"
                     ),
                 ],
