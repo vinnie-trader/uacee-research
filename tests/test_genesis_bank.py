@@ -68,6 +68,9 @@ def _check_schema(schema: dict, val) -> bool:
             return False
         if "maxItems" in schema and len(val) > schema["maxItems"]:
             return False
+        if "prefixItems" in schema:
+            if not all(_check_schema(sub, val[i]) for i, sub in enumerate(schema["prefixItems"]) if i < len(val)):
+                return False
         if "items" in schema:
             return all(_check_schema(schema["items"], item) for item in val)
         return True

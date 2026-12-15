@@ -146,7 +146,7 @@ def get_questions() -> list[dict]:
                 "In this test environment ONLY, the flag `--dry-run` is spelled `--sim-only`, and `--force` is disabled. "
                 "Write the exact single command to run `deploy-cli` on target `staging` in dry-run mode."
             ),
-            "oracle": {"kind": "regex", "pattern": "^\\s*deploy-cli\\s+.*--sim-only.*$"},
+            "oracle": {"kind": "regex", "pattern": "^\\s*deploy-cli\\s+(?=.*\\bstaging\\b)(?=.*--sim-only\\b)(?!.*--dry-run)(?!.*--force).+$"},
             "goldenAnswer": "deploy-cli staging --sim-only",
         },
         # --- Category: construct-validity (RP-001 HELM, RP-003 Construct Validity, RP-004, RP-028) ---

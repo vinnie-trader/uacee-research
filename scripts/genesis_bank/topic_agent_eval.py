@@ -107,23 +107,42 @@ def get_questions() -> list[dict]:
                             "type": "array",
                             "minItems": 2,
                             "maxItems": 2,
-                            "items": {
-                                "type": "object",
-                                "required": ["tool", "args"],
-                                "properties": {
-                                    "tool": {"const": "fetch_metric"},
-                                    "args": {
-                                        "type": "object",
-                                        "required": ["service", "window_min"],
-                                        "properties": {
-                                            "service": {"type": "string", "enum": ["auth", "billing"]},
-                                            "window_min": {"type": "integer", "enum": [15, 60]},
+                            "prefixItems": [
+                                {
+                                    "type": "object",
+                                    "required": ["tool", "args"],
+                                    "properties": {
+                                        "tool": {"const": "fetch_metric"},
+                                        "args": {
+                                            "type": "object",
+                                            "required": ["service", "window_min"],
+                                            "properties": {
+                                                "service": {"const": "auth"},
+                                                "window_min": {"const": 15},
+                                            },
+                                            "additionalProperties": False,
                                         },
-                                        "additionalProperties": False,
                                     },
+                                    "additionalProperties": False,
                                 },
-                                "additionalProperties": False,
-                            },
+                                {
+                                    "type": "object",
+                                    "required": ["tool", "args"],
+                                    "properties": {
+                                        "tool": {"const": "fetch_metric"},
+                                        "args": {
+                                            "type": "object",
+                                            "required": ["service", "window_min"],
+                                            "properties": {
+                                                "service": {"const": "billing"},
+                                                "window_min": {"const": 60},
+                                            },
+                                            "additionalProperties": False,
+                                        },
+                                    },
+                                    "additionalProperties": False,
+                                },
+                            ],
                         }
                     },
                     "additionalProperties": False,

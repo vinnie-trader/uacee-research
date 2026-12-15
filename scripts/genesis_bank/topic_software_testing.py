@@ -534,29 +534,31 @@ def get_questions() -> list[dict]:
                 "and one valid leap-day (`-02-29`) range."
             ),
             "oracle": {
-                "kind": "json-schema",
-                "extractCodeFence": True,
-                "schema": {
-                    "type": "object",
-                    "required": ["cases"],
-                    "properties": {
-                        "cases": {
-                            "type": "array",
-                            "minItems": 4,
-                            "items": {
-                                "type": "object",
-                                "required": ["start", "end", "valid"],
-                                "properties": {
-                                    "start": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
-                                    "end": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
-                                    "valid": {"type": "boolean"},
-                                },
-                                "additionalProperties": False,
-                            },
-                        }
-                    },
-                    "additionalProperties": False,
-                },
+                "kind": "command",
+                "stdinMode": "extract-code",
+                "timeoutMs": 5000,
+                "command": [
+                    "python3",
+                    "-c",
+                    (
+                        "import sys, json, datetime\n"
+                        "data = json.loads(sys.stdin.read())\n"
+                        "cases = data['cases']\n"
+                        "assert isinstance(cases, list) and len(cases) >= 4\n"
+                        "seen = set(); same = multi = rev = leap = False\n"
+                        "for c in cases:\n"
+                        "    assert set(c.keys()) == {'start', 'end', 'valid'}\n"
+                        "    s = datetime.date.fromisoformat(c['start'])\n"
+                        "    e = datetime.date.fromisoformat(c['end'])\n"
+                        "    assert isinstance(c['valid'], bool) and c['valid'] == (s <= e)\n"
+                        "    seen.add((c['start'], c['end']))\n"
+                        "    if s == e and c['valid']: same = True\n"
+                        "    if s < e and c['valid']: multi = True\n"
+                        "    if s > e and not c['valid']: rev = True\n"
+                        "    if ('-02-29' in c['start'] or '-02-29' in c['end']) and c['valid']: leap = True\n"
+                        "assert len(seen) >= 4 and same and multi and rev and leap\n"
+                    ),
+                ],
             },
             "goldenAnswer": (
                 '{"cases": ['

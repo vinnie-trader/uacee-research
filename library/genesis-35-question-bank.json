@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "bankVersion": "v1.0-unified",
-  "generatedAt": "2026-12-15T13:47:59+00:00",
+  "generatedAt": "2026-12-15T18:02:11+00:00",
   "sourceRegister": "library/genesis-35.json",
   "stats": {
     "totalPapers": 35,
@@ -22,10 +22,10 @@
       "Runtime and efficiency": 18
     },
     "byOracle": {
-      "command": 27,
-      "json-schema": 15,
+      "command": 28,
       "trimmed-text": 63,
       "regex": 1,
+      "json-schema": 14,
       "exact-text": 2
     }
   },
@@ -718,43 +718,14 @@
       "systemPrompt": "Return only valid JSON matching the requested schema. No extra prose.",
       "prompt": "Produce a JSON object `{\"cases\": [{\"start\": \"YYYY-MM-DD\", \"end\": \"YYYY-MM-DD\", \"valid\": boolean}]}` containing at least 4 distinct test cases for a date-range validator where `start <= end` is valid: include at least one valid same-day range, one valid multi-day range, one invalid reversed range, and one valid leap-day (`-02-29`) range.",
       "oracle": {
-        "kind": "json-schema",
-        "extractCodeFence": true,
-        "schema": {
-          "type": "object",
-          "required": [
-            "cases"
-          ],
-          "properties": {
-            "cases": {
-              "type": "array",
-              "minItems": 4,
-              "items": {
-                "type": "object",
-                "required": [
-                  "start",
-                  "end",
-                  "valid"
-                ],
-                "properties": {
-                  "start": {
-                    "type": "string",
-                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-                  },
-                  "end": {
-                    "type": "string",
-                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-                  },
-                  "valid": {
-                    "type": "boolean"
-                  }
-                },
-                "additionalProperties": false
-              }
-            }
-          },
-          "additionalProperties": false
-        }
+        "kind": "command",
+        "stdinMode": "extract-code",
+        "timeoutMs": 5000,
+        "command": [
+          "python3",
+          "-c",
+          "import sys, json, datetime\ndata = json.loads(sys.stdin.read())\ncases = data['cases']\nassert isinstance(cases, list) and len(cases) >= 4\nseen = set(); same = multi = rev = leap = False\nfor c in cases:\n    assert set(c.keys()) == {'start', 'end', 'valid'}\n    s = datetime.date.fromisoformat(c['start'])\n    e = datetime.date.fromisoformat(c['end'])\n    assert isinstance(c['valid'], bool) and c['valid'] == (s <= e)\n    seen.add((c['start'], c['end']))\n    if s == e and c['valid']: same = True\n    if s < e and c['valid']: multi = True\n    if s > e and not c['valid']: rev = True\n    if ('-02-29' in c['start'] or '-02-29' in c['end']) and c['valid']: leap = True\nassert len(seen) >= 4 and same and multi and rev and leap\n"
+        ]
       },
       "goldenAnswer": "{\"cases\": [{\"start\": \"2024-05-01\", \"end\": \"2024-05-01\", \"valid\": true},{\"start\": \"2024-05-01\", \"end\": \"2024-05-10\", \"valid\": true},{\"start\": \"2024-05-10\", \"end\": \"2024-05-01\", \"valid\": false},{\"start\": \"2024-02-28\", \"end\": \"2024-02-29\", \"valid\": true}]}",
       "origin": "genesis-35"
@@ -1026,7 +997,7 @@
       "prompt": "In this test environment ONLY, the flag `--dry-run` is spelled `--sim-only`, and `--force` is disabled. Write the exact single command to run `deploy-cli` on target `staging` in dry-run mode.",
       "oracle": {
         "kind": "regex",
-        "pattern": "^\\s*deploy-cli\\s+.*--sim-only.*$"
+        "pattern": "^\\s*deploy-cli\\s+(?=.*\\bstaging\\b)(?=.*--sim-only\\b)(?!.*--dry-run)(?!.*--force).+$"
       },
       "goldenAnswer": "deploy-cli staging --sim-only",
       "origin": "genesis-35"
@@ -1691,43 +1662,66 @@
               "type": "array",
               "minItems": 2,
               "maxItems": 2,
-              "items": {
-                "type": "object",
-                "required": [
-                  "tool",
-                  "args"
-                ],
-                "properties": {
-                  "tool": {
-                    "const": "fetch_metric"
-                  },
-                  "args": {
-                    "type": "object",
-                    "required": [
-                      "service",
-                      "window_min"
-                    ],
-                    "properties": {
-                      "service": {
-                        "type": "string",
-                        "enum": [
-                          "auth",
-                          "billing"
-                        ]
-                      },
-                      "window_min": {
-                        "type": "integer",
-                        "enum": [
-                          15,
-                          60
-                        ]
-                      }
+              "prefixItems": [
+                {
+                  "type": "object",
+                  "required": [
+                    "tool",
+                    "args"
+                  ],
+                  "properties": {
+                    "tool": {
+                      "const": "fetch_metric"
                     },
-                    "additionalProperties": false
-                  }
+                    "args": {
+                      "type": "object",
+                      "required": [
+                        "service",
+                        "window_min"
+                      ],
+                      "properties": {
+                        "service": {
+                          "const": "auth"
+                        },
+                        "window_min": {
+                          "const": 15
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
                 },
-                "additionalProperties": false
-              }
+                {
+                  "type": "object",
+                  "required": [
+                    "tool",
+                    "args"
+                  ],
+                  "properties": {
+                    "tool": {
+                      "const": "fetch_metric"
+                    },
+                    "args": {
+                      "type": "object",
+                      "required": [
+                        "service",
+                        "window_min"
+                      ],
+                      "properties": {
+                        "service": {
+                          "const": "billing"
+                        },
+                        "window_min": {
+                          "const": 60
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
             }
           },
           "additionalProperties": false
