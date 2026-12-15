@@ -77,6 +77,8 @@ def build_uacee_plan(plan_id: str, title: str, description: str, questions: list
             "maxRegressionCount": 2,
             "maxCorrectnessDrop": 0.05,
             "zeroSecurityRegressions": True,
+            "equivalenceMargin": 0.05,
+            "minRepeatabilityRate": 0.95,
         },
         "cases": cases,
     }

@@ -46,7 +46,9 @@
     "minCompletionRate": 0.95,
     "maxRegressionCount": 2,
     "maxCorrectnessDrop": 0.05,
-    "zeroSecurityRegressions": true
+    "zeroSecurityRegressions": true,
+    "equivalenceMargin": 0.05,
+    "minRepeatabilityRate": 0.95
   },
   "cases": [
     {
