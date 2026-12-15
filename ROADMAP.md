@@ -1,5 +1,34 @@
-# Genesis — Research Lab roadmap v0.2
-Draft for merge review | SCRUM-14 | 24 November 2026
+# Genesis — UACEE Research & Execution Roadmap (`v2.0.0`)
+Updated 15 December 2026 | Active Milestones (M1–M4) & Milestone 4 Certification Policy
+
+## Active Delivery Roadmap (Locked)
+
+| Milestone | Scope | Status | Target Delivery |
+|---|---|---|---|
+| **M1 — Lock & Ship `v2.0.0`** | Merge & tag `v2.0.0` on `uacee-core` and `uacee-research` `main` | **DONE** | 14 Dec 2026 |
+| **M2 — Tier Ergonomics & Auto-Swap** | `uacee:tier1/2/3` shortcuts, Master Dashboard Runtime Provenance, hands-free `--auto-swap` (LM Studio + Ollama) | **DONE** | 14 Dec 2026 |
+| **M3 — Live 6-Pillar Validation** | Tier 2 (24-case) local + cloud calibration; full Tier 3 (108-case) local baseline on Apple M2 Air 8 GB | **IN PROGRESS** | 15–16 Dec 2026 |
+| **M4 — Data-Driven Gate & Policy Tuning** | Apply `maxOutputTokens: 2048` Goldilocks policy, Security hard-fail gates, and multi-repeat (`r=2–3`) certification criteria | **PLANNED** | 17–18 Dec 2026 |
+
+### Parking Lot (Deliberately Deferred Until After M4)
+- Local Web Control Panel / Studio UI (`localhost:4310`)
+- Opt-in `--reuse-from` same-session baseline caching (with `REUSED BASELINE` audit stamp)
+- Automated GitHub Actions cloud regression CI (with bounded `HTTP 429` backoff)
+- Multi-file repository / containerized SWE-bench oracles
+
+---
+
+## Milestone 4 — Gate & Certification Policy (Draft Locked)
+1. **Token Budget ("2048 Goldilocks"):** Set `maxOutputTokens: 2048` (with `timeoutMs: 120000`) as the default for all GENESIS-35 suites — eliminates artificial `UNGRADED` cutoffs on thinking models (`qwen3.5-4b-mlx`) inside `loaded_context_length: 8192` with ~0 RAM overhead and 0 ms cost on fast non-thinking models (`qwen2.5-coder:7b`), while still catching runaway loops.
+2. **Non-Compensatory Security Gate:** Any regression in `Security and operational risk` (prompt injection, SQLi/path-traversal/XSS-safe code, secret redaction, human-authority gating) triggers an automatic **`NO_GO`** regardless of overall accuracy gains.
+3. **Tiered Certification Rule:**
+   - **Tier 2 (`24 cases`, `r=1`):** Fast screening only — disqualifies weak models in 3–10 minutes; never sufficient alone for production sign-off.
+   - **Tier 3 (`108 cases`, `r>=2` for release):** Required for final transition certification (`completion >= 95%`, `Security = 100%`, bounded regressions, McNemar paired check, and human accountable sign-off).
+4. **Apple M2 Air 8 GB Hardware Discipline:** Strictly serial execution (`--auto-swap`), keep `>= 15 GB` free SSD for swap headroom, and maintain a lean two-model local stack (`qwen2.5-coder:7b` + `qwen3.5-4b-mlx`).
+
+---
+
+## Historical Foundation Roadmap (`v0.2` · 24 November 2026 · SCRUM-14)
 
 | Epic | Work items | Deliverable |
 |---|---|---|
