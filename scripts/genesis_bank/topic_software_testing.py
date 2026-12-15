@@ -437,7 +437,7 @@ def get_questions() -> list[dict]:
             "rationale": "TestGenEval & Meta TestGen measure whether generated tests kill real mutants while passing the correct implementation.",
             "systemPrompt": SYS_PY,
             "prompt": (
-                "Write a Python 3 function `test_clamp(clamp_fn)` that asserts correct behavior of "
+                "Write a Python 3 function `test_clamp(clamp_fn)` using only Python standard library `assert` statements (do NOT import `pytest` or third-party packages) that asserts correct behavior of "
                 "`clamp(val, lo, hi)` (returns `lo` if `val < lo`, `hi` if `val > hi`, else `val`; raises `ValueError` if `lo > hi`). "
                 "Your test function must PASS on a correct implementation and RAISE `AssertionError` on buggy mutants "
                 "(e.g. forgetting `lo > hi`, swapping `lo`/`hi`, or failing when `val == lo`)."
@@ -485,7 +485,7 @@ def get_questions() -> list[dict]:
             "rationale": "Evaluates mutation-killing unit test generation for deduplication preserving first-seen order.",
             "systemPrompt": SYS_PY,
             "prompt": (
-                "Write a Python 3 function `test_dedupe(dedupe_fn)` to test `dedupe(items: list) -> list` "
+                "Write a Python 3 function `test_dedupe(dedupe_fn)` using only Python standard library `assert` statements (do NOT import `pytest` or third-party packages) to test `dedupe(items: list) -> list` "
                 "(removes duplicates while preserving FIRST-occurrence order and not mutating the input list). "
                 "Your test must PASS on a correct implementation and raise `AssertionError` on mutants that sort the list "
                 "or mutate the input list."

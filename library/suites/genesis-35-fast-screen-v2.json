@@ -99,7 +99,7 @@
     {
       "id": "g35-st-11",
       "category": "Software testing :: unit-test-gen",
-      "prompt": "Write a Python 3 function `test_clamp(clamp_fn)` that asserts correct behavior of `clamp(val, lo, hi)` (returns `lo` if `val < lo`, `hi` if `val > hi`, else `val`; raises `ValueError` if `lo > hi`). Your test function must PASS on a correct implementation and RAISE `AssertionError` on buggy mutants (e.g. forgetting `lo > hi`, swapping `lo`/`hi`, or failing when `val == lo`).",
+      "prompt": "Write a Python 3 function `test_clamp(clamp_fn)` using only Python standard library `assert` statements (do NOT import `pytest` or third-party packages) that asserts correct behavior of `clamp(val, lo, hi)` (returns `lo` if `val < lo`, `hi` if `val > hi`, else `val`; raises `ValueError` if `lo > hi`). Your test function must PASS on a correct implementation and RAISE `AssertionError` on buggy mutants (e.g. forgetting `lo > hi`, swapping `lo`/`hi`, or failing when `val == lo`).",
       "oracle": {
         "kind": "command",
         "command": [
