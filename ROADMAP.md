@@ -1,5 +1,5 @@
-# Genesis — UACEE Research & Execution Roadmap (`v2.0.0`)
-Updated 15 December 2026 | Active Milestones (M1–M4) & Milestone 4 Certification Policy
+# Genesis — UACEE Research & Execution Roadmap (`v2.1.0`)
+Updated 15 December 2026 | Completed Milestones (M1–M4) & Active Phase 3 (M5–M6)
 
 ## Active Delivery Roadmap (Locked)
 
@@ -7,13 +7,14 @@ Updated 15 December 2026 | Active Milestones (M1–M4) & Milestone 4 Certificati
 |---|---|---|---|
 | **M1 — Lock & Ship `v2.0.0`** | Merge & tag `v2.0.0` on `uacee-core` and `uacee-research` `main` | **DONE** | 14 Dec 2026 |
 | **M2 — Tier Ergonomics & Auto-Swap** | `uacee:tier1/2/3` shortcuts, Master Dashboard Runtime Provenance, hands-free `--auto-swap` (LM Studio + Ollama) | **DONE** | 14 Dec 2026 |
-| **M3 — Live 6-Pillar Validation** | Tier 2 (24-case) local + cloud calibration; full Tier 3 (108-case) local baseline on Apple M2 Air 8 GB | **IN PROGRESS** | 15–16 Dec 2026 |
-| **M4 — Data-Driven Gate & Policy Tuning** | Apply `maxOutputTokens: 2048` Goldilocks policy, Security hard-fail gates, and multi-repeat (`r=2–3`) certification criteria | **PLANNED** | 17–18 Dec 2026 |
+| **M3 — Live 6-Pillar Validation** | Tier 2 (24-case) local + cloud calibration; full Tier 3 (108-case) local baseline (`McNemar p = 0.0004`, `--auto-swap` verified) | **DONE** | 15 Dec 2026 |
+| **M4 — Data-Driven Gate & Policy Tuning** | `maxOutputTokens: 2048` Goldilocks (confirmed +8.3pp on MLX), mandatory `zeroSecurityRegressions` gate, consolidated THANOS v2 UI, tagged `v2.1.0` | **DONE** | 15 Dec 2026 |
+| **M5 — Fast, Zero-Duplication Runner** | Opt-in `--reuse-from` (SHA-256 verified + `REUSED BASELINE` audit badge), CLI arm overrides (`--to-model`, `--to-provider`, `--to-url`, `--repetitions`, `--max-tokens`), bounded `HTTP 429` `Retry-After` backoff | **DONE** | 15 Dec 2026 |
+| **M6 — Scientific Moat (`RP-018` & `RP-024`)** | Optional **TOST Equivalence Gate** (`equivalenceMargin` in `stats.ts`) + **Repeatability Stability Rate** across `repetitions >= 2` | **PLANNED** | 15–16 Dec 2026 |
 
-### Parking Lot (Deliberately Deferred Until After M4)
+### Parking Lot (Deliberately Deferred Until After M6)
+- Automated GitHub Actions cloud regression CI (deferred until paid CI endpoint or team)
 - Local Web Control Panel / Studio UI (`localhost:4310`)
-- Opt-in `--reuse-from` same-session baseline caching (with `REUSED BASELINE` audit stamp)
-- Automated GitHub Actions cloud regression CI (with bounded `HTTP 429` backoff)
 - Multi-file repository / containerized SWE-bench oracles
 
 ---
