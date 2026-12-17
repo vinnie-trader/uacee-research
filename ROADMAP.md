@@ -1,63 +1,67 @@
-# Genesis — UACEE Research & Execution Roadmap (`v2.1.0`)
-Updated 15 December 2026 | Completed Milestones (M1–M4) & Active Phase 3 (M5–M6)
+# UACEE — Strategic Roadmap (`v3.1+` · AI Model Change-Control & Release-Gating)
 
-## Active Delivery Roadmap (Locked)
-
-| Milestone | Scope | Status | Target Delivery |
-|---|---|---|---|
-| **M1 — Lock & Ship `v2.0.0`** | Merge & tag `v2.0.0` on `uacee-core` and `uacee-research` `main` | **DONE** | 14 Dec 2026 |
-| **M2 — Tier Ergonomics & Auto-Swap** | `uacee:tier1/2/3` shortcuts, Master Dashboard Runtime Provenance, hands-free `--auto-swap` (LM Studio + Ollama) | **DONE** | 14 Dec 2026 |
-| **M3 — Live 6-Pillar Validation** | Tier 2 (24-case) local + cloud calibration; full Tier 3 (108-case) local baseline (`McNemar p = 0.0004`, `--auto-swap` verified) | **DONE** | 15 Dec 2026 |
-| **M4 — Data-Driven Gate & Policy Tuning** | `maxOutputTokens: 2048` Goldilocks (confirmed +8.3pp on MLX), mandatory `zeroSecurityRegressions` gate, consolidated THANOS v2 UI, tagged `v2.1.0` | **DONE** | 15 Dec 2026 |
-| **M5 — Fast, Zero-Duplication Runner** | Opt-in `--reuse-from` (SHA-256 verified + `REUSED BASELINE` audit badge), CLI arm overrides (`--to-model`, `--to-provider`, `--to-url`, `--repetitions`, `--max-tokens`), bounded `HTTP 429` `Retry-After` backoff | **DONE** | 15 Dec 2026 |
-| **M6 — Scientific Moat (`RP-018` & `RP-024`)** | Optional **TOST Equivalence Gate** (`equivalenceMargin` in `stats.ts`) + **Repeatability Stability Rate** across `repetitions >= 2` | **DONE** | 15 Dec 2026 |
-
-### Parking Lot (Deliberately Deferred Until After M6)
-- Automated GitHub Actions cloud regression CI (deferred until paid CI endpoint or team)
-- Local Web Control Panel / Studio UI (`localhost:4310`)
-- Multi-file repository / containerized SWE-bench oracles
+**Updated:** 17 December 2026  
+**Positioning:** *Release-Gating & Signed Change-Control for Production AI Models* (NOT a public LLM benchmark leaderboard).  
+**Baseline Locked:** `uacee-core` `main @ 9b086d2` · tag **`v3.0.0`** (`217/217` tests green on macOS `sandbox-exec` + Linux `bwrap`) · `uacee-research` `v2.5.1` (`108/108` golden PASS / bogus FAIL).
 
 ---
 
-## Milestone 4 — Gate & Certification Policy (Draft Locked)
-1. **Token Budget ("2048 Goldilocks"):** Set `maxOutputTokens: 2048` (with `timeoutMs: 120000`) as the default for all GENESIS-35 suites — eliminates artificial `UNGRADED` cutoffs on thinking models (`qwen3.5-4b-mlx`) inside `loaded_context_length: 8192` with ~0 RAM overhead and 0 ms cost on fast non-thinking models (`qwen2.5-coder:7b`), while still catching runaway loops.
-2. **Non-Compensatory Security Gate:** Any regression in `Security and operational risk` (prompt injection, SQLi/path-traversal/XSS-safe code, secret redaction, human-authority gating) triggers an automatic **`NO_GO`** regardless of overall accuracy gains.
-3. **Tiered Certification Rule:**
-   - **Tier 2 (`24 cases`, `r=1`):** Fast screening only — disqualifies weak models in 3–10 minutes; never sufficient alone for production sign-off.
-   - **Tier 3 (`108 cases`, `r>=2` for release):** Required for final transition certification (`completion >= 95%`, `Security = 100%`, bounded regressions, McNemar paired check, and human accountable sign-off).
-4. **Apple M2 Air 8 GB Hardware Discipline:** Strictly serial execution (`--auto-swap`), keep `>= 15 GB` free SSD for swap headroom, and maintain a lean two-model local stack (`qwen2.5-coder:7b` + `qwen3.5-4b-mlx`).
+## 1. Strategic Pivot & Roadmap Alignment Audit (17 Dec 2026)
+
+| Prior Item | Previous Direction | Alignment with CRITIC Strategy | Disposition |
+| :--- | :--- | :--- | :--- |
+| `uacee-core v3.0.0` (`SCRUM-57`–`60`) | OS sandbox, clustered `r>1` stats, `INCONCLUSIVE` gates, Ed25519 signing, verified dashboard, live 108-case routed proof | **100% Foundation** — provides the exact hardened governance core enterprises need | **DONE & LOCKED (`v3.0.0`)** |
+| `GENESIS-35` (108-case suite) | Expanding general benchmark suites | **Keep frozen as built-in demo / calibration pack** — do *not* drift into a public benchmark repo | **FROZEN (Demo / Calibration)** |
+| `SCRUM-51` (RapidMLX comparison) | Local runtime shootout | **Misaligned (benchmarking drift)** | **PARKED (Backlog)** |
+| `SCRUM-54` (Model-native prompt formats) | Benchmark tuning | **Misaligned (benchmarking drift)** | **PARKED (Backlog)** |
+| `SCRUM-56` (Research README) | Public credibility & walkthrough | **Partially aligned** — supports Move 2 teardowns | **DEFERRED TO MOVE 2** |
 
 ---
 
-## Historical Foundation Roadmap (`v0.2` · 24 November 2026 · SCRUM-14)
+## 2. Active Three-Pointer Execution Roadmap (90-Day Plan)
 
-| Epic | Work items | Deliverable |
-|---|---|---|
-| SCRUM-15 | SCRUM-14, 21–23 | Governance, UX, schemas, repository and CI |
-| SCRUM-16 | SCRUM-24–26 | Library, discovery, review |
-| SCRUM-17 | SCRUM-27–29 | Research DNA, contribution flow, convergence |
-| SCRUM-18 | SCRUM-30–31 | Architecture and differentiation |
-| SCRUM-19 | SCRUM-32–34 | Experiments and academy |
-| SCRUM-20 | SCRUM-35–36 | Quality and foundation acceptance |
+### Move 1 — `v3.1`: 5-Minute "Bring Your Own Workload" & CI Gate *(Days 1–14 · ACTIVE)*
+**Goal:** Eliminate onboarding friction so any developer or CTO can point UACEE at *their own* 20–50 production tasks and get a signed `FROM → TO` `GO / NO_GO / INCONCLUSIVE` Audit PDF in under 5 minutes.
 
-## Delivery gates and dependencies
-| Gate | Depends on | Exit evidence |
-|---|---|---|
-| G1 Foundation | SCRUM-14, 21 | Reviewed charter, agreed UX, privacy decision; explicit merge approval |
-| G2 Data and preview | G1; SCRUM-22, 23 | Validated schemas, private preview, reproducible build and CI |
-| G3 Seed journey | G2; SCRUM-24, 26, 27 | One verified paper through reviewed finding to interactive traceability; seed register status explicit |
-| G4 Visual intelligence | G3; SCRUM-28, 29 | Contribution filters, overlap, contradictions, provenance and maturity visible |
-| G5 Discovery | G2; SCRUM-25, 26 | Approved sources, deduplication, retry and review queue demonstrated |
-| G6 Architecture and learning | G3–G4; SCRUM-30, 31, 34 | Versioned proposals, source-backed lessons and differentiation evidence |
-| G7 Experiments | G2–G3; SCRUM-32, 33 | Authorised protocols and reproducible evidence; actual versus simulated clearly separated |
-| G8 Foundation acceptance | G1–G7; SCRUM-35, 36 | Assurance results, unresolved risks, human acceptance or deferral |
+- **Goal 1.1 — `uacee import` CLI (`CSV` / `JSONL` / OpenAI-style logs $\rightarrow$ `RunPlan`):**
+  - Convert real prompt/expected/test logs into a validated `schemaVersion: "2.0"` `RunPlan` in 1 command.
+  - Built-in PII / secret redaction pre-check (`--redact-secrets`) so sensitive production logs never leak into plans or cloud calls.
+  - Support smart defaults (`trimmed-text`, `json-schema`, `regex`, `command`, `git-patch`) plus a clean interactive or flag-driven `uacee init` wizard.
+- **Goal 1.2 — Drop-In GitHub Actions PR Gate (`.github/workflows` / `uacee-gate`):**
+  - Reusable GitHub Action that runs `FROM → TO` on pull requests modifying model IDs, prompts, or routing configs.
+  - Posts a concise PR comment with `GO / CONDITIONAL_GO / NO_GO / INCONCLUSIVE`, McNemar p-value, Security regression status, and Coverage Ledger; exits non-zero on `NO_GO` or mandatory `INCONCLUSIVE`.
+- **Goal 1.3 — 5-Minute Quickstart & "Bring Your Own Repo" Proof:**
+  - End-to-end tested quickstart (`README.md` + `examples/byow/`) proving a new user can go from raw `tasks.jsonl` to signed Audit PDF in `< 5` minutes.
 
-G1 document/UX baseline does not close SCRUM-14: its schema acceptance criterion is fulfilled through SCRUM-22. Quality assurance applies throughout, not only G8. Discovery and review may run alongside visual development. Eight one-week iterations are an indicative planning horizon only, not a deadline for scientific acceptance. No sprint dates or estimates committed.
+---
 
-## Initial risks
-- Scope expansion: prioritise one end-to-end research journey before scaling.
-- Weak or contaminated evidence: review provenance, independence, limitations and counterexamples.
-- API failures or cost: bounded runs, caching, rate limits and explicit spending approval.
-- Misleading graphs: typed edges, review state and maturity; no consensus inferred from counts.
-- Publication exposure: private preview, explicit approval and licensing checks.
-- Governance conflict: formal PROGRESS-001 amendment required; core repository unchanged by this PR.
+### Move 2 — `v3.2`: Design Partners & Industry Credibility *(Days 15–45)*
+**Goal:** Move from `0` external users to **3 real engineering teams** running UACEE on *their own* model-swap decisions, and establish UACEE's name in the industry through reproducible evidence.
+
+- **Goal 2.1 — 3 Free "Model Cost-Cut & Safety Audits" (Design Partners):**
+  - Partner with 3 real teams/founders evaluating a real model migration (e.g., Frontier Cloud $\rightarrow$ Flash/Mini/Local) in exchange for candid product feedback and permissioned anonymized case studies.
+- **Goal 2.2 — 2–3 Reproducible "Production Migration Teardowns":**
+  - Publish high-signal, receipt-backed teardowns (GitHub / HN / LinkedIn) — e.g., *"Migrating a Coding Agent from Frontier to Fast/Local Without Breaking Security"*, *"Catching Eval Cheats (`os._exit(0)`) with OS-Kernel Sandboxing"*, and *"Why Our Own Gate Refused to Stamp `GO` on an 82.4% Local Router"*.
+- **Goal 2.3 — Weekly Model Drift Watchdog (CLI/Cron):**
+  - Re-run a team's signed golden suite on a schedule and alert on `system_fingerprint` or pass-rate drift.
+
+---
+
+### Move 3 — `v3.3 / v4.0`: First Paid Enterprise Governance Pilot *(Days 46–90)*
+**Goal:** Convert the #1 compliance/governance ask from Design Partners into UACEE's first paid enterprise pilot (\$25k–\$150k/yr tier).
+
+- **Goal 3.1 — Enterprise Trust Anchors:** KMS / HSM / Sigstore keyless signing for `run-report.sig.json`.
+- **Goal 3.2 — Multi-Party Human Sign-Off Workflow:** Cryptographic co-sign ledger (e.g., AI Lead + Security Lead approving `CONDITIONAL_GO` before prod deploy).
+- **Goal 3.3 — Compliance Audit Pack:** Ready-to-file Audit PDF mapped to **EU AI Act**, **ISO 42001**, **SOC2**, and **Fed SR 11-7** model risk management, deployable 100% air-gapped inside customer VPCs.
+
+---
+
+## 3. Completed History (Archived Reference)
+
+| Milestone | Scope | Status |
+| :--- | :--- | :--- |
+| **M1–M6 (`v2.0.0` → `v2.5.3`)** | Paired runner, auto-swap, 2048 Goldilocks, `--reuse-from`, TOST + RP-024, 6/6 adversarial audit closure | **DONE** |
+| **`v3.0-A` (`SCRUM-57`)** | macOS Seatbelt (`sandbox-exec`) + Linux Bubblewrap (`bwrap`) OS sandbox & out-of-tree immutable grader | **DONE** |
+| **`v3.0-B` (`SCRUM-58`)** | Clustered `r > 1` inference (Rao–Scott, Obuchowski/Newcombe, Durkalski–Obuchowski), `INCONCLUSIVE` gates & Coverage Ledger | **DONE** |
+| **`v3.0-C` (`SCRUM-59`)** | Operator remote policy, detached Ed25519 attestation & verified dashboard import | **DONE** |
+| **`v3.0-D` (`SCRUM-60`)** | Serial `N`-model router, live 108-case M2 Air validation (`89/108`, `0` Security reg), `v3.0.0` sign-off | **DONE (`v3.0.0`)** |
