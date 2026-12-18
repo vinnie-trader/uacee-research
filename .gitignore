@@ -158,3 +158,6 @@ vite.config.ts.timestamp-*
 
 __pycache__/
 *.pyc
+
+# Internal EOD briefs (never commit)
+EOD_*.md
